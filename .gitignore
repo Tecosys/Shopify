@@ -1,0 +1,10 @@
+# Shopify App Files to Ignore
+.DS_Store
+node_modules/
+.env
+.shopify/
+dist/
+build/
+.next/
+.gemini/
+*.log

@@ -1,0 +1,16 @@
+# Theme App Extension Configuration
+# Public Nutaan Chatbot Widget for Shopify stores
+
+api_version = "2026-01"
+
+[[extensions]]
+name = "Nutaan Chatbot Widget"
+handle = "nutaan-chatbot-widget"
+type = "theme"
+
+  [extensions.capabilities]
+  auto_enabled = true
+
+  [[extensions.targeting]]
+  target = "body"
+  template = "blocks/chatbot-widget.liquid"

@@ -1,0 +1,19 @@
+{
+    "nutaan_chatbot": {
+        "name": "Nutaan Chatbot",
+        "description": "Add Nutaan AI chatbot to your store. Configure your credentials in theme settings.",
+        "settings": {
+            "enabled": {
+                "label": "Enable Chatbot"
+            },
+            "authorization_token": {
+                "label": "Authorization Token",
+                "info": "Your Nutaan authorization token from the Nutaan dashboard"
+            },
+            "api_key": {
+                "label": "API Key",
+                "info": "Your Nutaan API key (starts with 'nut-')"
+            }
+        }
+    }
+}

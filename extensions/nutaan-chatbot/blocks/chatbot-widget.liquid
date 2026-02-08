@@ -1,0 +1,54 @@
+{% comment %}
+  Nutaan Chatbot Widget Block
+  Merchants configure their own credentials via the theme editor settings.
+  This block is designed for public app distribution.
+{% endcomment %}
+
+{% if block.settings.enabled %}
+  {% if block.settings.authorization_token != blank and block.settings.api_key != blank %}
+    <script 
+      src="https://cdn.nutaan.com/chatbot-widget.js" 
+      Authorization="Bearer {{ block.settings.authorization_token }}"
+      x-api-key="{{ block.settings.api_key }}"
+      defer
+    ></script>
+  {% else %}
+    <!-- Nutaan Chatbot: Please configure your Authorization Token and API Key in theme settings -->
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Nutaan Chatbot",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Chatbot",
+      "default": true,
+      "info": "Toggle the chatbot on/off"
+    },
+    {
+      "type": "header",
+      "content": "Nutaan Credentials"
+    },
+    {
+      "type": "paragraph",
+      "content": "Enter your Nutaan credentials below. Get your credentials from your Nutaan dashboard at nutaan.com"
+    },
+    {
+      "type": "text",
+      "id": "authorization_token",
+      "label": "Authorization Token",
+      "info": "Your unique Nutaan authorization token (without 'Bearer' prefix)"
+    },
+    {
+      "type": "text",
+      "id": "api_key",
+      "label": "API Key", 
+      "info": "Your Nutaan API key (starts with 'nut-')"
+    }
+  ]
+}
+{% endschema %}
